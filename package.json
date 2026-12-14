@@ -1,0 +1,50 @@
+{
+  "name": "dsh-plugin-rea-android",
+  "version": "1.0.0",
+  "description": "REA reverse-engineering knowledge base and native shortcuts for dsh-go Android plugin, with the upstream REA icon and MIT attribution. · 为 dsh-go 手机 App 提供 REA 逆向知识库与原生快捷入口，含上游 REA 图标与 MIT 署名。",
+  "type": "module",
+  "main": "./lib/index.js",
+  "license": "MIT",
+  "homepage": "https://github.com/JioCNMoon/dsh-plugin-rea",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JioCNMoon/dsh-plugin-rea.git"
+  },
+  "keywords": ["dsh", "dsh-go", "rea", "reverse-engineering", "android", "plugin"],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "dshGo": {
+    "v": 1,
+    "title": {
+      "zh": "REA安卓逆向",
+      "en": "REA Android RE"
+    },
+    "icon": "bug",
+    "wants": ["clipboard", "draft"],
+    "contributes": {
+      "composer.actions": [
+        { "id": "rea-analyze", "label": { "zh": "REA逆向APK", "en": "REA RE" }, "icon": "bug" },
+        { "id": "rea-triage", "label": { "zh": "识别是什么壳", "en": "Triage" }, "icon": "search" }
+      ],
+      "composer.tools": [
+        { "id": "apk-static", "label": { "zh": "静态分析", "en": "Static" }, "icon": "code" },
+        { "id": "flutter-id", "label": { "zh": "Flutter", "en": "Flutter" }, "icon": "palette" }
+      ],
+      "composer.strip": [
+        { "id": "rea-status", "icon": "bug", "panel": "rea-hub" }
+      ],
+      "panels": [
+        {
+          "id": "rea-hub",
+          "title": "REA逆向作战台",
+          "icon": "bug",
+          "placement": ["session.tab", "features", "chat.panel"],
+          "presentation": "sheet"
+        }
+      ]
+    }
+  }
+}
